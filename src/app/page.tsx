@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
 
 export const revalidate = 60;
 
@@ -15,15 +16,15 @@ export default function Home() {
 
       <div className="relative mx-auto max-w-6xl px-6 py-10">
         <header className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="h-9 w-9 rounded-xl border border-[#00ff99]/20 bg-[#00ff99]/10" />
+          <Link href="/" className="flex items-center gap-3 hover:opacity-90 transition-opacity">
+            <Logo className="h-10 w-10" />
             <div>
-              <div className="text-xs font-semibold tracking-[0.28em] text-[#00ff99]">
-                SKINVAULTS
+              <div className="text-sm font-bold tracking-[0.2em] text-white uppercase">
+                SkinVaults
               </div>
-              <div className="text-xs text-zinc-500">Auth • MongoDB • Stress test</div>
+              <div className="text-[10px] text-zinc-500 font-medium">Auth • MongoDB • Stress test</div>
             </div>
-          </div>
+          </Link>
 
           <nav className="hidden items-center gap-2 sm:flex">
             <div className="inline-flex items-center justify-center rounded-xl border border-zinc-800 bg-black px-4 py-2 text-xs font-semibold text-zinc-500">
@@ -57,14 +58,13 @@ export default function Home() {
                 Built for high concurrency
               </div>
 
-              <h1 className="mt-6 text-5xl font-semibold tracking-tight md:text-6xl">
-                A modern platform
-                <span className="block text-zinc-300">designed to survive stress.</span>
+              <h1 className="mt-6 text-5xl font-bold tracking-tight md:text-7xl">
+                Infrastructure <span className="text-[#00ff99]">under pressure.</span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-zinc-400">
-                Next.js App Router, Credentials auth with MongoDB, and tooling that makes it easy to validate uptime,
-                latency, and behavior under load.
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">
+                Stop guessing your scaling limits. SkinVaults provides high-concurrency stress testing to validate your 
+                API uptime, database bottlenecks, and edge-case behavior before your users do.
               </p>
 
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -90,16 +90,16 @@ export default function Home() {
 
               <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
-                  <div className="text-sm font-semibold">ISR landing</div>
-                  <div className="mt-1 text-sm text-zinc-400">Stable performance under spikes.</div>
+                  <div className="text-sm font-semibold">Real-time Analytics</div>
+                  <div className="mt-1 text-sm text-zinc-400">Live p50/p95 tracking via WebSockets.</div>
                 </div>
                 <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
-                  <div className="text-sm font-semibold">MongoDB auth</div>
-                  <div className="mt-1 text-sm text-zinc-400">Simple, auditable credentials flow.</div>
+                  <div className="text-sm font-semibold">Enterprise Auth</div>
+                  <div className="mt-1 text-sm text-zinc-400">Secure TOTP 2FA and organization-level RBAC.</div>
                 </div>
                 <div className="rounded-2xl border border-zinc-800 bg-zinc-950/60 p-4">
-                  <div className="text-sm font-semibold">Health checks</div>
-                  <div className="mt-1 text-sm text-zinc-400">DB ping via `/api/health`.</div>
+                  <div className="text-sm font-semibold">CI/CD Ready</div>
+                  <div className="mt-1 text-sm text-zinc-400">Trigger tests via API keys in your pipelines.</div>
                 </div>
               </div>
             </div>
@@ -130,12 +130,12 @@ export default function Home() {
 
                 <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <div className="rounded-2xl border border-zinc-800 bg-black/40 p-4">
-                    <div className="text-sm font-semibold">Actionable output</div>
-                    <div className="mt-1 text-sm text-zinc-400">p50/p95/p99 + error rates.</div>
+                    <div className="text-sm font-semibold">Global Distribution</div>
+                    <div className="mt-1 text-sm text-zinc-400">Simulate traffic from US, EU, and Asia.</div>
                   </div>
                   <div className="rounded-2xl border border-zinc-800 bg-black/40 p-4">
-                    <div className="text-sm font-semibold">Monitoring script</div>
-                    <div className="mt-1 text-sm text-zinc-400">`node scripts/check.mjs`</div>
+                    <div className="text-sm font-semibold">Automatic Alerts</div>
+                    <div className="mt-1 text-sm text-zinc-400">Slack/Discord pings on threshold failure.</div>
                   </div>
                 </div>
               </div>

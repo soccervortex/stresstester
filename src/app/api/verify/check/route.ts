@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import dns from "dns/promises";
+import { parse } from "node-html-parser";
 
 export async function POST(req: Request) {
   const session = await auth();
@@ -48,6 +49,18 @@ export async function POST(req: Request) {
         verified = records.some((record) => record.includes(expected));
       } catch (e) {
         console.error("DNS verification failed:", e);
+      }
+    } else if (target.verificationMethod === "meta") {
+      try {
+        const response = await fetch(target.url, { cache: "no-store" });
+        const html = await response.text();
+        const root = parse(html);
+        const metaTag = root.querySelector(`meta[name="${target.metaTagName}"]`);
+        if (metaTag && metaTag.getAttribute("content") === target.verificationToken) {
+          verified = true;
+        }
+      } catch (e) {
+        console.error("Meta tag verification failed:", e);
       }
     }
 
